@@ -8,3 +8,5 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
 .md pre{overflow-x:auto;border-radius:12px;font-size:13px}.md a{color:#d9732e;text-decoration:underline}
 .rise{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.glow{position:fixed;left:30%;bottom:-25vh;width:60vw;height:50vh;pointer-events:none;background:radial-gradient(closest-side,#d9732e33,transparent);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(25vw) scale(1.25)}}

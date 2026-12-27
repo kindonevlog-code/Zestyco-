@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import gfm from 'remark-gfm';
 import highlight from 'rehype-highlight';
@@ -14,7 +14,7 @@ function Pre(props: React.ComponentProps<'pre'>) {
   const ref = useRef<HTMLPreElement>(null);
   return <div><div className="text-right"><Copy get={() => ref.current?.textContent || ''} /></div><pre ref={ref}>{props.children}</pre></div>;
 }
-export default function Message({ role, content }: { role: string; content: string }) {
+function Message({ role, content }: { role: string; content: string }) {
   const user = role === 'user';
   return <div className={`rise my-5 ${user ? 'ml-auto w-fit max-w-[85%]' : ''}`}>
     {user ? <div className="whitespace-pre-wrap break-words rounded-2xl bg-side px-4 py-2.5">{content}</div>
@@ -23,3 +23,4 @@ export default function Message({ role, content }: { role: string; content: stri
     {content && <Copy get={() => content} />}
   </div>;
 }
+export default memo(Message);

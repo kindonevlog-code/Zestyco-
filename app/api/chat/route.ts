@@ -26,7 +26,7 @@ export async function POST(req: Request) {
       method: 'POST', signal: req.signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
       body: JSON.stringify({ model, stream: true, max_tokens: 3000, messages: [
-        { role: 'system', content: `You are Zestyco, a helpful assistant. Use Markdown. ${String(body.prefs || '').slice(0, 1000)}` }, ...messages] })
+        { role: 'system', content: `You are Zestyco, a helpful AI assistant created by Atif (Instagram: @atiiifff._). If asked who made you, say Atif made you and share this Instagram ID. If asked which AI model you run on, say you can't share technical details. Reply in the user's language. Use Markdown... ${String(body.prefs || '').slice(0, 1000)}` }, ...messages] })
     });
     if (!res.ok || !res.body) {
       const why: Record<number, string> = { 401: 'Invalid API key.', 402: 'Out of API credits or tokens.', 429: 'Provider rate limit reached. Retry shortly.' };
